@@ -2,9 +2,9 @@
 <html>
 
 <head>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="<?php bloginfo('charset'); ?>">
-    <title><?php wp_title('|', true, 'right'); ?></title>
+    <title><?php echo get_bloginfo( 'name' ); ?></title>
     <?php add_action('wp_enqueue_scripts', 'themeStyles');?>
     <?php wp_head(); ?>
 </head>

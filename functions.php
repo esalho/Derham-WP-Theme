@@ -1,4 +1,6 @@
 <?php
+require_once get_template_directory() . '/inc/ajax-handlers.php';
+
 function themeStyles(){
     wp_enqueue_style('derham-style', get_stylesheet_uri());
 }
@@ -20,5 +22,20 @@ function themeWidgets() {
         'after_title'   => '</h3>',
     ) );
 }
-// Sidotaan funktio oikeaan koukkuun (widgets_init)
 add_action( 'widgets_init', 'themeWidgets' );
+
+function enqueue_scripts() {
+    wp_enqueue_script(
+        'load-more',
+        get_template_directory_uri() . '/js/load-more.js',
+        array(),
+        '1.0.0',
+        true
+    );
+
+    wp_localize_script( 'load-more', 'loadMoreData', array(
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'nonce'   => wp_create_nonce( 'load_more_nonce' ),
+    ) );
+}
+add_action( 'wp_enqueue_scripts', 'enqueue_scripts' );
